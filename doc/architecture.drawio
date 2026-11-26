@@ -1,0 +1,46 @@
+<mxfile host="65bd71144e">
+    <diagram id="0njO9BFxUNiXzMKebgtk" name="Page-1">
+        <mxGraphModel dx="672" dy="494" grid="1" gridSize="10" guides="1" tooltips="1" connect="1" arrows="1" fold="1" page="1" pageScale="1" pageWidth="827" pageHeight="1169" math="0" shadow="0">
+            <root>
+                <mxCell id="0"/>
+                <mxCell id="1" parent="0"/>
+                <mxCell id="fNkn_mziJwJq38DumLOS-4" edge="1" parent="1" source="fNkn_mziJwJq38DumLOS-1" style="edgeStyle=none;html=1;" target="fNkn_mziJwJq38DumLOS-3" value="">
+                    <mxGeometry relative="1" as="geometry"/>
+                </mxCell>
+                <mxCell id="fNkn_mziJwJq38DumLOS-1" parent="1" style="rounded=1;whiteSpace=wrap;html=1;fillColor=#d5e8d4;strokeColor=#82b366;" value="Zephyr App:&lt;br&gt;&lt;div&gt;App Remote Control&lt;/div&gt;" vertex="1">
+                    <mxGeometry height="60" width="120" x="150" y="160" as="geometry"/>
+                </mxCell>
+                <mxCell id="fNkn_mziJwJq38DumLOS-7" edge="1" parent="1" source="fNkn_mziJwJq38DumLOS-2" style="edgeStyle=none;html=1;" target="fNkn_mziJwJq38DumLOS-6" value="">
+                    <mxGeometry relative="1" as="geometry"/>
+                </mxCell>
+                <mxCell id="fNkn_mziJwJq38DumLOS-9" edge="1" parent="1" source="fNkn_mziJwJq38DumLOS-2" style="edgeStyle=none;html=1;entryX=0.5;entryY=0;entryDx=0;entryDy=0;" target="fNkn_mziJwJq38DumLOS-8">
+                    <mxGeometry relative="1" as="geometry"/>
+                </mxCell>
+                <mxCell id="fNkn_mziJwJq38DumLOS-2" parent="1" style="rounded=1;whiteSpace=wrap;html=1;fillColor=#d5e8d4;strokeColor=#82b366;" value="&lt;span style=&quot;color: rgb(0, 0, 0);&quot;&gt;Zephyr App:&lt;/span&gt;&lt;br&gt;&lt;div&gt;Car Main Board&lt;/div&gt;" vertex="1">
+                    <mxGeometry height="60" width="120" x="550" y="160" as="geometry"/>
+                </mxCell>
+                <mxCell id="fNkn_mziJwJq38DumLOS-3" parent="1" style="whiteSpace=wrap;html=1;rounded=1;fillColor=#d5e8d4;strokeColor=#82b366;" value="/drivers/car_remote-controll" vertex="1">
+                    <mxGeometry height="60" width="120" x="150" y="300" as="geometry"/>
+                </mxCell>
+                <mxCell id="fNkn_mziJwJq38DumLOS-6" parent="1" style="whiteSpace=wrap;html=1;rounded=1;fillColor=#d5e8d4;strokeColor=#82b366;" value="/drivers/Motor" vertex="1">
+                    <mxGeometry height="60" width="120" x="480" y="300" as="geometry"/>
+                </mxCell>
+                <mxCell id="fNkn_mziJwJq38DumLOS-8" parent="1" style="whiteSpace=wrap;html=1;rounded=1;fillColor=#d5e8d4;strokeColor=#82b366;" value="/drivers/DistanceSensor" vertex="1">
+                    <mxGeometry height="60" width="150" x="610" y="300" as="geometry"/>
+                </mxCell>
+                <mxCell id="fNkn_mziJwJq38DumLOS-10" parent="1" style="whiteSpace=wrap;html=1;rounded=1;fillColor=#dae8fc;strokeColor=#6c8ebf;" value="MCUboot" vertex="1">
+                    <mxGeometry height="60" width="120" x="150" y="460" as="geometry"/>
+                </mxCell>
+                <mxCell id="fNkn_mziJwJq38DumLOS-11" parent="1" style="whiteSpace=wrap;html=1;rounded=1;fillColor=#dae8fc;strokeColor=#6c8ebf;" value="MCUboot" vertex="1">
+                    <mxGeometry height="60" width="280" x="480" y="460" as="geometry"/>
+                </mxCell>
+                <mxCell id="fNkn_mziJwJq38DumLOS-12" parent="1" style="whiteSpace=wrap;html=1;rounded=1;fillColor=#dae8fc;strokeColor=#6c8ebf;" value="BLE" vertex="1">
+                    <mxGeometry height="60" width="120" x="150" y="380" as="geometry"/>
+                </mxCell>
+                <mxCell id="fNkn_mziJwJq38DumLOS-13" parent="1" style="whiteSpace=wrap;html=1;rounded=1;fillColor=#dae8fc;strokeColor=#6c8ebf;" value="BLE" vertex="1">
+                    <mxGeometry height="60" width="280" x="480" y="380" as="geometry"/>
+                </mxCell>
+            </root>
+        </mxGraphModel>
+    </diagram>
+</mxfile>

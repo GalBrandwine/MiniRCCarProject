@@ -16,7 +16,7 @@ manifest:
           - hal_nordic           # required by the custom_plank board (Nordic based)
           - hal_stm32            # required by the nucleo_f302r8 board (STM32 based)
           - hal_espressif        # required by ESP32
-    - name: app
-      path: app
-      url: .
-      revision: HEAD          
+    # - name: app
+    #   path: app
+    #   url: .
+    #   revision: HEAD          

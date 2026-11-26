@@ -26,11 +26,11 @@
 	An ESP32 DevKit exposes about 25 of its 48 GPIO pins. While highly versatile, certain pins are restricted due to internal flash, boot strapping, or input-only constraints. For safety and reliability, use the free GPIOs (e.g., 13, 14, 25-27, 32, 33) first.
 	See - https://randomnerdtutorials.com/esp32-pinout-reference-gpios/
 	*/
-	remote_control: remote-control-gpio-2ch {
-		compatible = "brandwine,remote-control-gpio-2ch";
-		left-gpios = <&gpio 2 GPIO_ACTIVE_HIGH>;
-		right-gpios = <&gpio 4 GPIO_ACTIVE_HIGH>;
-	};
+	// remote_control: remote-control-gpio-2ch {
+	// 	compatible = "brandwine,remote-control-gpio-2ch";
+	// 	left-gpios = <&gpio 2 GPIO_ACTIVE_HIGH>;
+	// 	right-gpios = <&gpio 4 GPIO_ACTIVE_LOW>;
+	// };
 
 	buttons {
 		compatible = "gpio-keys";

@@ -7,21 +7,21 @@
 #include <zephyr/logging/log.h>
 #include <app/lib/rc_car.h>
 
-#include <app_version.h>
+#include <zephyr/app_version.h>
 
 LOG_MODULE_REGISTER(main, CONFIG_APP_LOG_LEVEL);
 
 int main(void)
 {
-	const struct device *dev = DEVICE_DT_GET(DT_NODELABEL(remote_control));
+	// const struct device* dev = DEVICE_DT_GET(DT_NODELABEL(remote_control));
 
-	printk("Zephyr Remote Controlled Car Application %s\n", APP_VERSION_STRING);
+	printk("Zephyr Car Main Board Application %s\n", APP_VERSION_STRING);
 
-	if (0 != rc_car_init(dev))
-	{
-		LOG_ERR("Remote control 2ch not ready");
-		return 0;
-	}
+	// if (0 != rc_car_init(dev))
+	// {
+	// 	LOG_ERR("Remote control 2ch not ready");
+	// 	return 0;
+	// }
 
 	k_sleep(K_FOREVER);
 	// while (1)

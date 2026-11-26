@@ -1,5 +1,241 @@
 # Pure GDB Debugging
 
+## Setting Up Debugger
+
+### SEGGER JLINK's Configuration (Not recommanded)
+
+I have J-Link at home. But it supports only ESP32-3C via JTAG.
+Ill keep the full setup here if needed next time:
+
+1. Wire J-Link to ESP32 DevKitC
+
+    | J-Link Pin | ESP32 GPIO | Function          |
+    | ---------- | ---------- | ----------------- |
+    | TDI        | GPIO12     | JTAG TDI          |
+    | TDO        | GPIO15     | JTAG TDO          |
+    | TCK        | GPIO13     | JTAG TCK          |
+    | TMS        | GPIO14     | JTAG TMS          |
+    | GND        | GND        | Ground            |
+    | VTref      | 3.3V       | Reference voltage |
+
+2. Install J-Link software in the container:
+
+```bash
+# Check if JLinkGDBServer is already available
+which JLinkGDBServer
+```
+
+If not:
+
+```bash
+wget -S -O JLink_Linux_x86_64.tgz \
+  "https://www.segger.com/downloads/jlink/JLink_Linux_x86_64.tgz"
+
+file JLink_Linux_x86_64.tgz
+tar -xf JLink_Linux_x86_64.tgz
+sudo cp -r JLink_Linux_x86_64/* /usr/local/
+```
+
+> NOTE: I use OpenOcd that is baked in the Dockerfile.
+> The JLink approach was with the most resistant
+
+### ESP-PROG Configuration (Shipped with the Dockerfile)
+
+![ESP32-prog](/home/zephyr/workspace/app/doc/ESP32-prog.png)
+
+I've bought this [ESP32-programmer](https://he.aliexpress.com/item/4001296786022.html?spm=a2g0o.order_list.order_list_main.41.67b41802sdK85M&gatewayAdapt=glo2isr)
+
+It Features:
+
+1. ESP-Prog is a development and debugging tool with automatic download firmware, serial communication, JTAG online debugging and other functions. The automatic download firmware and serial communication functions are available for the ESP8266 and ESP32 platforms, and the JTAG in-circuit debugging function is available for the ESP32 platform.
+2. ESP-Prog is easy to use and can be connected to a computer with only one USB cable. The computer can recognize the download function and the two ports corresponding to the JTAG function.
+3. ESP-Prog can be connected to the user board using the cable. The connector is available in 2.54 mm and 1.27 mm pitch packages with a foolproof design. The user board is required to place the Program (6-Pin) and JTAG (10-Pin) connectors in the corresponding order.
+4. Considering that the power supply voltage of different user boards may be different, the two interfaces of ESP-Prog can select 5V or 3.3V power supply through Pin Header, which has strong power compatibility.
+
+Product description:
+
+Size: 73.4mm * 25.1mm
+Interface: Program; JTAG
+
+Steps for usage:
+
+1. Connect the ESP-Prog debug board and the USB port on the computer via a USB cable.
+2. Install the FT2232HL chip driver on the computer side. The computer recognizes two ports, indicating that the driver has been successfully installed.
+3. Use the Pin header to select the power supply output voltage on the Program/JTAG interface.
+4. Connect the debug board and ESP product board with the gray cable.
+5. Automatic download and JTAG debugging of the ESP32 product board can be achieved using official software tools or scripts.
+
+Some good Good news — ESP-PROG is natively supported by OpenOCD with no extra setup needed.
+Here's what to do:
+
+**Step 1 — Verify the container sees it:**
+
+```bash
+ls /dev/ttyUSB*
+```
+
+You should see two ports — `ttyUSB0` and `ttyUSB1` and `ttyUSB2`. ESP-PROG creates two:
+
+- `ttyUSB0` — ESP32 (Maybe need to disconnect)
+- `ttyUSB1` — JTAG
+- `ttyUSB2` — UART (serial/flash)
+
+**Step 2 — Update your OpenOCD config**  In `.vscode/esp32-esprog.cfg`:
+
+```tcl
+set ESP_RTOS none
+set ESP_ONLYCPU 1
+source [find interface/ftdi/esp32_devkitj_v1.cfg]
+source [find target/esp32.cfg]
+```
+
+This is the config that was originally in the Zephyr board support — it was written exactly for ESP-PROG.
+
+**Step 3 — Update `launch.json`:**
+
+```json
+{
+  "version": "0.2.0",
+  "configurations": [
+    {
+      "name": "ESP32 ESP-PROG Debug",
+      "type": "cortex-debug",
+      "request": "launch",
+      "servertype": "openocd",
+      "executable": "${workspaceFolder}/build/zephyr/zephyr.elf",
+      "runToEntryPoint": "main",
+      "toolchainPath": "/home/zephyr/zephyr-sdk-1.0.1/gnu/xtensa-espressif_esp32_zephyr-elf/bin",
+      "toolchainPrefix": "xtensa-espressif_esp32_zephyr-elf",
+      "gdbPath": "/home/zephyr/zephyr-sdk-1.0.1/gnu/xtensa-espressif_esp32_zephyr-elf/bin/xtensa-espressif_esp32_zephyr-elf-gdb",
+      "openOCDPath": "/home/zephyr/openocd-esp32/bin/openocd",
+      "configFiles": [
+        "${workspaceFolder}/.vscode/esp32-esprog.cfg"
+      ],
+      "searchDir": [
+        "/home/zephyr/openocd-esp32/share/openocd/scripts"
+      ],
+      "preLaunchTask": "west build debug"
+    }
+  ]
+}
+```
+
+**Step 4 — Wire ESP-PROG to NodeMCU:**
+
+| ESP-PROG JTAG | NodeMCU       |
+| ------------- | ------------- |
+| VDD (3.3V)    | 3.3V          |
+| GND           | GND           |
+| TDI           | GPIO12        |
+| TDO           | GPIO15        |
+| TCK           | GPIO13        |
+| TMS           | GPIO14        |
+| EN            | EN (optional) |
+
+**Step 5 — Test OpenOCD manually first:**
+
+```bash
+/home/zephyr/openocd-esp32/bin/openocd \
+  -s /home/zephyr/openocd-esp32/share/openocd/scripts \
+  -f /home/zephyr/workspace/app/.vscode/esp32-esprog.cfg
+
+# Expanded version
+openocd \
+  -s /home/zephyr/openocd-esp32/share/openocd/scripts \
+  -f /home/zephyr/workspace/app/.vscode/esp32-esprog.cfg \
+  -c "init" \
+  -c "reset halt" \
+  # -c "esp appimage_offset 0x1000"  # When debugging image with app only
+  -c "esp appimage_offset 0x20000"  # When debugging image with mcuboot & app
+```
+
+You should see:
+
+```text
+Info : esp32.cpu0: hardware has 2 breakpoints, 2 watchpoints
+```
+
+If no openocd, install manually:
+
+```bash
+cd /home/zephyr
+wget https://github.com/espressif/openocd-esp32/releases/download/v0.12.0-esp32-20240318/openocd-esp32-linux-amd64-0.12.0-esp32-20240318.tar.gz
+tar -xf openocd-esp32-linux-amd64-0.12.0-esp32-20240318.tar.gz
+rm openocd-esp32-linux-amd64-0.12.0-esp32-20240318.tar.gz
+echo 'export PATH=$PATH:/home/zephyr/openocd-esp32/bin' >> ~/.zshrc
+source ~/.zshrc
+```
+
+Note: Illl add it to the Dockerfile.
+
+That means it's connected. Then hit F5 in VS Code.
+
+Package includes:
+
+1 x ESP-Prog Development Board
+
+**3. Add to `prj.conf` or `debug.conf`:**
+
+```conf
+CONFIG_DEBUG_OPTIMIZATIONS=y
+CONFIG_LOG=y
+CONFIG_APP_LOG_LEVEL_DBG=y
+```
+
+**4. Build with debug config:**
+
+```bash
+west build -p always -b esp32_devkitc/esp32/procpu /home/zephyr/workspace/app/app -- -DEXTRA_CONF_FILE=debug.conf
+```
+
+**5. Create `.vscode/launch.json` in your project:**
+
+```json
+{
+  "version": "0.2.0",
+  "configurations": [
+    {
+      "name": "ESP32 J-Link Debug",
+      "type": "cortex-debug",
+      "request": "launch",
+      "servertype": "jlink",
+      "device": "ESP32",
+      "interface": "jtag",
+      "speed": 4000,
+      "executable": "${workspaceFolder}/build/zephyr/zephyr.elf",
+      "runToEntryPoint": "main",
+      "jlinkscript": "",
+      "svdFile": "",
+      "preLaunchTask": "west build"
+    }
+  ]
+}
+```
+
+**6. Add `.vscode/tasks.json` for the build task:**
+
+```json
+{
+  "version": "2.0.0",
+  "tasks": [
+    {
+      "label": "west build",
+      "type": "shell",
+      "command": "west build -p always -b esp32_devkitc/esp32/procpu /home/zephyr/workspace/app/app -- -DEXTRA_CONF_FILE=debug.conf",
+      "group": {
+        "kind": "build",
+        "isDefault": true
+      },
+      "problemMatcher": ["$gcc"]
+    }
+  ]
+}
+```
+
+Then in VS Code hit `F5` to build and start debugging.
+
+---
+
 ## ESP32 JTAG Debug Setup with Zephyr — What I Did
 
 ### Hardware
