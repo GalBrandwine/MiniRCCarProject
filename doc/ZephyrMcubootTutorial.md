@@ -14,6 +14,3 @@ MCUboot comprises two packages:
 - The boot application (each port has its own at boot/)
 
 The bootutil library performs most of the functions of a bootloader. In particular, the piece that is missing is the final step of actually jumping to the main image. This last step is instead implemented by the boot application.
-
-
-

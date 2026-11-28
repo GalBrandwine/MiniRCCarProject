@@ -1,6 +1,6 @@
 services:
-  rccarproject:
-    image: rccarproject
+  zephyr-dev:
+    image: zephyr-dev
     build:
       context: .
       dockerfile: ./Dockerfile
@@ -8,6 +8,10 @@ services:
     tty: true # allocates a pseudo-TTY (equivalent to docker run -t)
     privileged: true # gives access to all host devices
     volumes:
+      - ccache:/home/zephyr/.cache/ccache
       - .:/home/zephyr/workspace/app
       - /dev:/dev # exposes all USB devices as they're plugged in
     working_dir: /home/zephyr/workspace/app
+
+volumes:
+  ccache:

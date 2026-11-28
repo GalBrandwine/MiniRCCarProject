@@ -109,24 +109,22 @@ to the workspace root so `west` commands work without any `cd`:
 
 ```yaml
 services:
-  rccarproject:
-    image: rccarproject
+  zephyr-dev:
+    image: zephyr-dev
     build:
       context: .
       dockerfile: ./Dockerfile
-    stdin_open: true
-    tty: true
-    volumes:
-      - .:/home/zephyr/workspace/app   # your repo → app/ in the workspace
-    working_dir: /home/zephyr/workspace
-```
-
-For flashing over USB, add device passthrough:
-
-```yaml
-    # devices:
-    #   - /dev/ttyUSB0:/dev/ttyUSB0      # adjust to ttyACM0 if needed
+    stdin_open: true # keeps stdin open (equivalent to docker run -i)
+    tty: true # allocates a pseudo-TTY (equivalent to docker run -t)
     privileged: true # gives access to all host devices
+    volumes:
+      - ccache:/home/zephyr/.cache/ccache
+      - .:/home/zephyr/workspace/app
+      - /dev:/dev # exposes all USB devices as they're plugged in
+    working_dir: /home/zephyr/workspace/app
+
+volumes:
+  ccache:
 ```
 
 ---

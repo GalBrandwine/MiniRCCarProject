@@ -1,7 +1,7 @@
 {
     "name": "RC Car Zephyr Dev",
     "dockerComposeFile": "../compose.yaml",
-    "service": "rccarproject",
+    "service": "zephyr-dev",
     "workspaceFolder": "/home/zephyr/workspace/app",
     "remoteUser": "zephyr",
     "customizations": {
@@ -12,24 +12,19 @@
                 "ms-vscode.cmake-tools",
                 "twxs.cmake",
                 "plorefice.devicetree",
-                "nordic-semiconductor.nrf-connect-extension-pack",
+                "nordic-semiconductor.nrf-kconfig",
+                "nordic-semiconductor.nrf-devicetree",
                 "yzhang.markdown-all-in-one",
                 "davidanson.vscode-markdownlint"
             ],
             "settings": {
                 "terminal.integrated.defaultProfile.linux": "zsh",
-                "C_Cpp.default.compilerPath": "/home/zephyr/zephyr-sdk-1.0.1/arm-zephyr-eabi/bin/arm-zephyr-eabi-gcc",
-                "C_Cpp.default.includePath": [
-                    "${workspaceFolder}/**",
-                    "/home/zephyr/workspace/zephyr/include/**",
-                    "/home/zephyr/workspace/zephyr/kernel/include/**",
-                    "/home/zephyr/workspace/zephyr/arch/arm/include/**"
-                ],
-                "C_Cpp.default.defines": [
-                    "__ZEPHYR__=1"
-                ],
-                "cmake.configureOnOpen": false,
-                "cortex-debug.armToolchainPath": "/home/zephyr/zephyr-sdk-1.0.1/arm-zephyr-eabi/bin"
+                // IntelliSense takes compiler, includes and defines from the
+                // real build, so it matches whatever board you built for.
+                // Zephyr writes this file on every `west build`.
+                "C_Cpp.default.compileCommands": "${workspaceFolder}/build/compile_commands.json",
+                "C_Cpp.default.intelliSenseMode": "linux-gcc-x86",
+                "cmake.configureOnOpen": false
             }
         }
     }
