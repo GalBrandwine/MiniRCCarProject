@@ -145,7 +145,7 @@ RUN --mount=type=cache,target=/home/${USERNAME}/.cache/pip,uid=${USER_UID},gid=$
 # Its name-allowlist decides which modules are fetched, and the Zephyr
 # version comes from it too — image and app can't drift apart.
 # At runtime the bind mount replaces app/ with the real repo (same west.yml),
-# so .west/config (manifest.path = app) stays valid. No first-time setup.
+# so .west/config (manifest.path = app) stays valid.
 # Changing west.yml invalidates only this layer and the ones after it.
 COPY --chown=${USER_UID}:${USER_GID} west.yml /home/${USERNAME}/workspace/app/west.yml
 RUN cd ~/workspace \

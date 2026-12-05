@@ -12,10 +12,11 @@ manifest:
       revision: v4.4.0
       import:
         name-allowlist:
-          - cmsis_6              # required by the ARM port for Cortex-M
-          - hal_nordic           # required by the custom_plank board (Nordic based)
-          - hal_stm32            # required by the nucleo_f302r8 board (STM32 based)
+          # - cmsis_6              # required by the ARM port for Cortex-M
+          # - hal_nordic           # required by the custom_plank board (Nordic based)
+          # - hal_stm32            # required by the nucleo_f302r8 board (STM32 based)
           - hal_espressif        # required by ESP32
+          - mcuboot
     # - name: app
     #   path: app
     #   url: .
