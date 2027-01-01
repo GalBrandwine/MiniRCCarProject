@@ -1,0 +1,30 @@
+/*
+ * Copyright (c) 2021 Nordic Semiconductor ASA
+ * SPDX-License-Identifier: Apache-2.0
+ *
+
+ * Minimum app for measuring Hall-effect readings.
+ * For this app I need esp's DTS, it can be found here:
+ * /home/zephyr/workspace/zephyr/boards/espressif/esp32_devkitc/esp32_devkitc_procpu.dts
+ * The GPIO controller definition and rages defined in:
+ * /home/zephyr/workspace/zephyr/dts/xtensa/espressif/esp32/esp32_common.dtsi
+ * gpio0 covers pins 0-31
+ * gpio1 covers pins 32-39.
+
+ * The selected module's reserved pins are listed in:
+ * /home/zephyr/workspace/zephyr/dts/xtensa/espressif/esp32/esp32_wrover_e_n4r8.dtsi
+
+ * My app/boars overlays the DTS above.
+ */
+/ {
+	// on gpio1: use local indices 2 and 3 for GPIO34 and GPIO35—not 34 and 35
+	zephyr,user {
+		// For reading GPIU digitaly (i.e: 0,1):
+		hall-gpios = <&gpio1 2 GPIO_ACTIVE_HIGH>,
+					 <&gpio1 3 GPIO_ACTIVE_HIGH>;
+	};
+};
+
+&gpio0 {
+	status = "okay";
+};

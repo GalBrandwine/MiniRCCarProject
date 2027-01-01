@@ -1,0 +1,51 @@
+/*
+ * Copyright (c) 2021 Nordic Semiconductor ASA
+ * SPDX-License-Identifier: Apache-2.0
+ *
+
+ * Minimum app for measuring Hall-effect readings.
+ * For this app I need esp's DTS, it can be found here:
+ * /home/zephyr/workspace/zephyr/boards/espressif/esp32_devkitc/esp32_devkitc_procpu.dts
+
+ * The GPIO controller definition and rages defined in:
+ * /home/zephyr/workspace/zephyr/dts/xtensa/espressif/esp32/esp32_common.dtsi
+ *
+ * gpio0 covers pins 0-31, and gpio1 covers pins 32-39.
+
+ * The selected module's reserved pins are listed in:
+ * /home/zephyr/workspace/zephyr/dts/xtensa/espressif/esp32/esp32_wrover_e_n4r8.dtsi
+
+ * My app/boars overlays the DTS above.
+ */
+
+
+/ {
+	zephyr,user {
+		// On this ESP32, GPIO34 and GPIO35 are ADC1 channels 6 and 7.
+		// In Zephyr’s devicetree, that ADC1 controller is labeled adc0 [ESP32 DTS](/home/zephyr/workspace/zephyr/dts/xtensa/espressif/esp32/esp32_common.dtsi)
+		io-channels = <&adc0 6>, <&adc0 7>;
+    	};
+};
+
+// Configueing ESP's adc
+&adc0 {
+    status = "okay";
+    #address-cells = <1>;
+    #size-cells = <0>;
+
+    channel@6 {
+        reg = <6>;
+        zephyr,gain = "ADC_GAIN_1_4";
+        zephyr,reference = "ADC_REF_INTERNAL";
+        zephyr,acquisition-time = <ADC_ACQ_TIME_DEFAULT>;
+        zephyr,resolution = <12>;
+    };
+
+    channel@7 {
+        reg = <7>;
+        zephyr,gain = "ADC_GAIN_1_4";
+        zephyr,reference = "ADC_REF_INTERNAL";
+        zephyr,acquisition-time = <ADC_ACQ_TIME_DEFAULT>;
+        zephyr,resolution = <12>;
+    };
+};

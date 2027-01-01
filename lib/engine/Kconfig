@@ -1,0 +1,27 @@
+# Copyright (c) 2021, Legrand North America, LLC.
+# SPDX-License-Identifier: Apache-2.0
+
+config ENGINE
+	bool "Library for  activating the miniT100 tank trackers"
+	help
+	  This option enables the 'engine' library
+
+config ENGINE_GET_VALUE_DEFAULT
+	int "custom_get_value() default return value"
+	depends on ENGINE
+	default 0
+	help
+	  This option primarily exists as an example of a library Kconfig
+	  setting.
+
+	  This option specifies the value for custom_get_value() to return
+	  when the input parameter is zero. (Otherwise the function returns the
+	  input parameter value.)
+
+if ENGINE
+
+module = ENGINE
+module-str = engine
+source "subsys/logging/Kconfig.template.log_config"
+
+endif # ENGINE
