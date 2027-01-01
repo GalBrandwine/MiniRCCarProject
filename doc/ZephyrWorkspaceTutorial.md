@@ -263,11 +263,11 @@ docker compose run --rm rccarproject
 
 # Edit code on your host — changes are immediately visible inside the container
 
-# Build & Flashing the car_main_board app
+# Build & Flashing the app_car_main_board
 west build -d build_car_main_board -b esp32_devkitc/esp32/procpu app_car_main_board
 west flash -d build_car_main_board --esp-device /dev/ttyUSB0
 
-# Build & Flashing the car remo_control app
+# Build & Flashing the car app_remote_control
 west build -d build_remote_control -b esp32_devkitc/esp32/procpu app_remote_control
 west flash -d build_remote_control --esp-device /dev/ttyUSB0
 ```
